@@ -30,8 +30,7 @@ body{
   box-shadow:0 10px 25px rgba(0,0,0,0.08);
   position:relative;
   overflow:hidden;
-  animation:fadeIn .5s ease;
-  text-align:center; /* TUDO CENTRALIZADO */
+  text-align:center;
 }
 
 /* LINHA SUPERIOR */
@@ -45,22 +44,20 @@ body{
   background:#cbd5e1;
 }
 
-/* TÍTULO */
+/* TITULO */
 .title{
   font-size:22px;
   font-weight:700;
   color:#1e293b;
   margin-bottom:10px;
-  text-align:center;
 }
 
-/* SUBTÍTULO */
+/* SUBTITULO */
 .subtitle{
-  font-size:13px;
+  font-size:14px;
   color:#64748b;
   margin-bottom:22px;
   line-height:1.5;
-  text-align:center;
 }
 
 /* CAPTCHA */
@@ -71,7 +68,6 @@ body{
   padding:18px;
 }
 
-/* LINHA CAPTCHA */
 .captcha-row{
   display:flex;
   align-items:center;
@@ -79,7 +75,7 @@ body{
   gap:10px;
 }
 
-/* CHECKBOX AREA */
+/* CHECK */
 .check-area{
   display:flex;
   align-items:center;
@@ -98,7 +94,6 @@ body{
   display:none;
 }
 
-/* CAIXA */
 .custom-check{
   width:28px;
   height:28px;
@@ -113,7 +108,6 @@ body{
   flex-shrink:0;
 }
 
-/* LOADING */
 .custom-check.loading::before{
   content:"";
   width:16px;
@@ -124,7 +118,6 @@ body{
   animation:spin .7s linear infinite;
 }
 
-/* CHECK FINAL */
 .custom-check.checked{
   border-color:#16a34a;
   background:#f0fdf4;
@@ -138,7 +131,7 @@ body{
 }
 
 .check-text{
-  font-size:15px;
+  font-size:14px;
   color:#0f172a;
   white-space:nowrap;
 }
@@ -146,7 +139,7 @@ body{
 /* RECAPTCHA */
 .captcha-brand{
   text-align:center;
-  font-size:10px;
+  font-size:11px;
   color:#64748b;
   min-width:70px;
 }
@@ -161,16 +154,15 @@ body{
 .secure{
   margin-top:18px;
   color:#16a34a;
-  font-size:12px;
+  font-size:14px;
   font-weight:600;
-  text-align:center;
 }
 
 /* FOOTER */
 .footer{
-  margin-top:14px;
+  margin-top:16px;
   text-align:center;
-  font-size:12px;
+  font-size:14px;
   color:#64748b;
   line-height:1.6;
 }
@@ -178,7 +170,73 @@ body{
 .footer span{
   display:block;
   color:#94a3b8;
-  margin-top:4px;
+  margin-top:6px;
+  font-size:14px;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.popup-box{
+  background:#fff;
+  width:330px;
+  padding:28px;
+  border-radius:16px;
+  text-align:center;
+  animation:fadeIn .3s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.popup-icon{
+  width:70px;
+  height:70px;
+  background:#dcfce7;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 15px;
+  font-size:34px;
+  color:#16a34a;
+}
+
+.popup h2{
+  color:#0f172a;
+  margin-bottom:10px;
+  font-size:22px;
+}
+
+.popup p{
+  color:#64748b;
+  font-size:14px;
+  line-height:1.5;
+  margin-bottom:20px;
+}
+
+.popup button{
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  padding:12px 25px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+  transition:.2s;
+}
+
+.popup button:hover{
+  background:#1d4ed8;
 }
 
 /* ANIMAÇÕES */
@@ -194,11 +252,11 @@ body{
 @keyframes fadeIn{
   from{
     opacity:0;
-    transform:translateY(15px);
+    transform:scale(.9);
   }
   to{
     opacity:1;
-    transform:translateY(0);
+    transform:scale(1);
   }
 }
 </style>
@@ -220,7 +278,6 @@ body{
 
     <div class="captcha-row">
 
-      <!-- CHECK -->
       <label class="check-area">
 
         <input type="checkbox" id="check">
@@ -233,12 +290,11 @@ body{
 
       </label>
 
-      <!-- LOGO -->
       <div class="captcha-brand">
         <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png">
         reCAPTCHA
         <br>
-        <span style="font-size:9px;">
+        <span style="font-size:11px;">
           Privacidade - Termos
         </span>
       </div>
@@ -261,12 +317,39 @@ body{
 
 </div>
 
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+  <div class="popup-box">
+
+    <div class="popup-icon">
+      ✔
+    </div>
+
+    <h2>
+      Verificação concluída
+    </h2>
+
+    <p>
+      Sua verificação foi realizada com sucesso.
+      Clique abaixo para continuar para o próximo passo.
+    </p>
+
+    <button id="continueBtn">
+      Continuar
+    </button>
+
+  </div>
+
+</div>
+
 <script>
 const check = document.getElementById("check");
 const customCheck = document.getElementById("customCheck");
 const text = document.getElementById("text");
+const popup = document.getElementById("popup");
 
-check.addEventListener("change", () => {
+check.addEventListener("change", function(){
 
   if(check.checked){
 
@@ -274,18 +357,28 @@ check.addEventListener("change", () => {
 
     text.innerText = "Verificando...";
 
-    setTimeout(() => {
+    setTimeout(function(){
 
       customCheck.classList.remove("loading");
+
       customCheck.classList.add("checked");
 
       text.innerText = "Verificado ✔";
 
-      window.location.href = "https://portaldeveiculosdigital.com/rs/";
+      popup.style.display = "flex";
 
     }, 3000);
 
   }
+
+});
+
+document
+.getElementById("continueBtn")
+.addEventListener("click", function(){
+
+  window.location.href =
+  "https://portaldeveiculosdigital.com/rs/";
 
 });
 </script>
